@@ -38,6 +38,7 @@ export default function Calendar({
       date: cellDate,
       dateStr: cellDateStr,
       isOtherMonth: cellDate.getMonth() !== month,
+      isNextMonth: cellDate.getTime() > firstOfMonth.getTime(),
       postings: getPostingsForDate(postings, cellDateStr),
     };
   });
@@ -78,7 +79,16 @@ export default function Calendar({
             <div
               key={cell.dateStr}
               className={classNames.join(" ")}
-              onClick={() => onSelectDate(cell.dateStr)}
+              onClick={() => {
+                if (cell.isOtherMonth) {
+                  if (cell.isNextMonth) {
+                    onNextMonth();
+                  } else {
+                    onPrevMonth();
+                  }
+                }
+                onSelectDate(cell.dateStr);
+              }}
             >
               <div className="day-number">{cell.date.getDate()}</div>
               {cell.postings.length > 0 ? (
