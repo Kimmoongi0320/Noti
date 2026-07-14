@@ -107,7 +107,12 @@ export default function Dashboard({ userId, userEmail, initialPostings }: Props)
           onNextMonth={handleNextMonth}
         />
 
-        <RightPanel postings={postings} selectedDate={selectedDate} onSelect={openEditModal} />
+        <RightPanel
+          postings={postings}
+          selectedDate={selectedDate}
+          onSelect={openEditModal}
+          onAdd={openAddModal}
+        />
       </main>
 
       <PostingModal

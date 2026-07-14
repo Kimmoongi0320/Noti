@@ -53,6 +53,18 @@ body {
   margin-bottom: 14px;
 }
 
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  flex: 0 0 auto;
+  border-radius: 7px;
+  box-shadow: var(--shadow);
+}
+
 .header h1 {
   font-size: 22px;
   font-weight: 700;
@@ -197,6 +209,24 @@ body {
 
 .side-tab-content {
   padding: 0 18px 14px;
+}
+
+.selected-date-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 0 0 auto;
+  margin-bottom: 10px;
+}
+
+.selected-date-header h2 {
+  margin: 0;
+}
+
+.btn-small {
+  padding: 4px 10px;
+  font-size: 12px;
 }
 
 @media (max-width: 1000px) {

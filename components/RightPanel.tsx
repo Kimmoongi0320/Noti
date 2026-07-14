@@ -16,9 +16,10 @@ type Props = {
   postings: Posting[];
   selectedDate: string | null;
   onSelect: (posting: Posting) => void;
+  onAdd: () => void;
 };
 
-export default function RightPanel({ postings, selectedDate, onSelect }: Props) {
+export default function RightPanel({ postings, selectedDate, onSelect, onAdd }: Props) {
   const [tab, setTab] = useState<Tab>("upcoming");
 
   const today = todayStr();
@@ -66,22 +67,32 @@ export default function RightPanel({ postings, selectedDate, onSelect }: Props) 
         ) : null}
 
         {tab === "selected" ? (
-          !selectedDate ? (
-            <p className="empty-message">날짜를 선택하면 해당 공고가 표시됩니다.</p>
-          ) : selectedList.length === 0 ? (
-            <p className="empty-message">해당 날짜에 등록된 공고가 없습니다.</p>
-          ) : (
-            <div className="selected-date-list">
-              {selectedList.map((p) => (
-                <div className="selected-item" key={p.id} onClick={() => onSelect(p)}>
-                  <div className="selected-item-title">{p.title}</div>
-                  <div className="selected-item-date">
-                    {formatDisplayDate(postingRangeStart(p))} ~ {formatDisplayDate(p.end_date)}
+          <>
+            {selectedDate ? (
+              <div className="selected-date-header">
+                <h2>{formatDisplayDate(selectedDate)}</h2>
+                <button type="button" className="btn btn-ghost btn-small" onClick={onAdd}>
+                  + 공고 추가
+                </button>
+              </div>
+            ) : null}
+            {!selectedDate ? (
+              <p className="empty-message">날짜를 선택하면 해당 공고가 표시됩니다.</p>
+            ) : selectedList.length === 0 ? (
+              <p className="empty-message">해당 날짜에 등록된 공고가 없습니다.</p>
+            ) : (
+              <div className="selected-date-list">
+                {selectedList.map((p) => (
+                  <div className="selected-item" key={p.id} onClick={() => onSelect(p)}>
+                    <div className="selected-item-title">{p.title}</div>
+                    <div className="selected-item-date">
+                      {formatDisplayDate(postingRangeStart(p))} ~ {formatDisplayDate(p.end_date)}
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          )
+                ))}
+              </div>
+            )}
+          </>
         ) : null}
 
         {tab === "all" ? (
