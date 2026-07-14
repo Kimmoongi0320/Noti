@@ -170,6 +170,24 @@ body {
   flex: 0 1 34%;
 }
 
+.selected-date-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 0 0 auto;
+  margin-bottom: 10px;
+}
+
+.selected-date-header h2 {
+  margin: 0;
+}
+
+.btn-small {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
 .right-section-table {
   flex: 1 1 66%;
   border-top: 1px solid var(--sky-100);
