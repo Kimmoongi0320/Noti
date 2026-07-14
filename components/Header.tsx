@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import Logo from "@/components/Logo";
 
 type Props = {
   userEmail: string;
@@ -20,7 +21,10 @@ export default function Header({ userEmail, onAddClick }: Props) {
 
   return (
     <header className="header">
-      <h1>공고 일정 관리</h1>
+      <div className="header-brand">
+        <Logo />
+        <h1>공고 일정 관리</h1>
+      </div>
       <div className="header-actions">
         <span className="user-email">{userEmail}</span>
         <button className="btn btn-ghost" onClick={handleSignOut}>
