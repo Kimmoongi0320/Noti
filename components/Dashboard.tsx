@@ -5,9 +5,7 @@ import { createClient } from "@/lib/supabase/client";
 import type { Posting, PostingInput } from "@/lib/types";
 import Header from "@/components/Header";
 import Calendar from "@/components/Calendar";
-import UpcomingList from "@/components/UpcomingList";
-import SelectedDatePanel from "@/components/SelectedDatePanel";
-import PostingTable from "@/components/PostingTable";
+import RightPanel from "@/components/RightPanel";
 import PostingModal from "@/components/PostingModal";
 
 type Props = {
@@ -99,8 +97,6 @@ export default function Dashboard({ userId, userEmail, initialPostings }: Props)
       <Header userEmail={userEmail} onAddClick={openAddModal} />
 
       <main className="layout">
-        <UpcomingList postings={postings} onSelect={openEditModal} />
-
         <Calendar
           postings={postings}
           year={currentYear}
@@ -111,15 +107,12 @@ export default function Dashboard({ userId, userEmail, initialPostings }: Props)
           onNextMonth={handleNextMonth}
         />
 
-        <aside className="panel panel-right">
-          <SelectedDatePanel
-            postings={postings}
-            selectedDate={selectedDate}
-            onSelect={openEditModal}
-            onAdd={openAddModal}
-          />
-          <PostingTable postings={postings} onEdit={openEditModal} />
-        </aside>
+        <RightPanel
+          postings={postings}
+          selectedDate={selectedDate}
+          onSelect={openEditModal}
+          onAdd={openAddModal}
+        />
       </main>
 
       <PostingModal
