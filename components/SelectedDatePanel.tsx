@@ -7,14 +7,22 @@ type Props = {
   postings: Posting[];
   selectedDate: string | null;
   onSelect: (posting: Posting) => void;
+  onAdd: () => void;
 };
 
-export default function SelectedDatePanel({ postings, selectedDate, onSelect }: Props) {
+export default function SelectedDatePanel({ postings, selectedDate, onSelect, onAdd }: Props) {
   const list = selectedDate ? getPostingsForDate(postings, selectedDate) : [];
 
   return (
     <div className="right-section right-section-selected">
-      <h2>{selectedDate ? formatDisplayDate(selectedDate) : "선택한 날짜"}</h2>
+      <div className="selected-date-header">
+        <h2>{selectedDate ? formatDisplayDate(selectedDate) : "선택한 날짜"}</h2>
+        {selectedDate ? (
+          <button type="button" className="btn btn-ghost btn-small" onClick={onAdd}>
+            + 공고 추가
+          </button>
+        ) : null}
+      </div>
       <div className="selected-date-list scroll-area">
         {!selectedDate ? (
           <p className="empty-message">날짜를 선택하면 해당 공고가 표시됩니다.</p>

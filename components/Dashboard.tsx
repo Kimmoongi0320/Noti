@@ -112,7 +112,12 @@ export default function Dashboard({ userId, userEmail, initialPostings }: Props)
         />
 
         <aside className="panel panel-right">
-          <SelectedDatePanel postings={postings} selectedDate={selectedDate} onSelect={openEditModal} />
+          <SelectedDatePanel
+            postings={postings}
+            selectedDate={selectedDate}
+            onSelect={openEditModal}
+            onAdd={openAddModal}
+          />
           <PostingTable postings={postings} onEdit={openEditModal} />
         </aside>
       </main>
